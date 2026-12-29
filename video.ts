@@ -189,6 +189,7 @@ export class Capturer {
 	async start(id: string, generation: number, target: Page, handler: (payload: string) => void) {
 		this.handlers.set(id, handler);
 		const session = await this.open();
+		let timer: ReturnType<typeof setTimeout> | undefined;
 		// Chrome picks the tab whose title has the marker, for as long as it takes to start.
 		const marker = `${MARKER} ${id}`;
 		const title = await target.evaluate((text) => {
@@ -206,9 +207,12 @@ export class Capturer {
 			});
 			await Promise.race([
 				started,
-				new Promise((_, reject) => setTimeout(() => reject(new Error("the capture did not start")), 8000)),
+				new Promise((_, reject) => {
+					timer = setTimeout(() => reject(new Error("the capture did not start")), 8000);
+				}),
 			]);
 		} finally {
+			clearTimeout(timer);
 			await target.bringToFront().catch(() => {});
 			await target
 				.evaluate(
