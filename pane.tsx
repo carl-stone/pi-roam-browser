@@ -9,16 +9,22 @@ import {
 	RefreshIcon,
 	UploadFileIcon,
 } from "@earendil-works/pi-roam/v1/web";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type Note, useAnnotations } from "./annotations.ts";
 import { readPicture, writeCopied } from "./clipboard.ts";
 import { copies } from "./keys.ts";
+import type { useBrowserLinks } from "./links.tsx";
 import styles from "./pane.module.css";
 import { type Annotation, type BrowserState, type Command, type Panel, pasteLimit, type Reply } from "./protocol.ts";
 import { bounds, type InTab, Screen } from "./screen.tsx";
 import { type Run, useBrowser } from "./use-browser.ts";
 
-type BrowserProps = { part: string; run: Run; send: (annotations: Annotation[], message: string) => Promise<void> };
+type BrowserProps = {
+	links?: ReturnType<typeof useBrowserLinks>;
+	part: string;
+	run: Run;
+	send: (annotations: Annotation[], message: string) => Promise<void>;
+};
 type Tool = "annotate" | "files" | "elements" | Panel;
 type Action = (command: Command) => Promise<Reply | undefined>;
 const copyMs = 2000;
@@ -220,7 +226,7 @@ function Pin({
 	);
 }
 
-export function BrowserPane({ part, run, send }: BrowserProps) {
+export function BrowserPane({ part, links, run, send }: BrowserProps) {
 	const {
 		pane,
 		pendingSize,
@@ -236,6 +242,14 @@ export function BrowserPane({ part, run, send }: BrowserProps) {
 		video,
 		videoProblem,
 	} = useBrowser(run);
+	const take = links?.take;
+	useEffect(() => {
+		if (!take || !state) return;
+		const blank = state.tabs.length === 1 && state.tabs[0].url === "about:blank";
+		for (const [index, url] of take().entries()) {
+			void act(blank && index === 0 ? { action: "navigate", tab: state.active, url } : { action: "new", url });
+		}
+	}, [state, take, act]);
 	const feedback = useAnnotations(part);
 	const { notes, draft, message, pins, busy: sending, change } = feedback;
 	const [otherTool, setTool] = useState<Tool>();
@@ -397,6 +411,7 @@ export function BrowserPane({ part, run, send }: BrowserProps) {
 						>
 							<UploadFileIcon size={17} />
 						</button>
+						{links?.reset}
 					</div>
 					{responsive && <Responsive key={size} state={state} act={act} />}
 					{tool === "files" && <Files act={act} />}

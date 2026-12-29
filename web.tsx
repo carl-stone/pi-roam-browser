@@ -22,6 +22,7 @@ import {
 import { useMemo, useState } from "react";
 import { BROWSER_SWITCHES, Browser, BrowserToolsKind } from "./contract.ts";
 import { feedback } from "./feedback.ts";
+import { SessionLinks, useBrowserLinks } from "./links.tsx";
 import { messages } from "./messages.ts";
 import { BrowserPane } from "./pane.tsx";
 import { browserPlugin } from "./plugin.ts";
@@ -40,6 +41,7 @@ export default defineFacet((_host, self) => {
 			title: messages.message("title"),
 			icon: PublicIcon,
 			component: BrowserView,
+			commands: SessionLinks,
 			keepMounted: true,
 			route: {
 				parse: (segments) => {
@@ -75,6 +77,7 @@ function BrowserView({ session, conversation, route }: SidePartProps<Conversatio
 
 const none = [] as const;
 function Connected({ session, conversation }: { session: SessionId; conversation: ConversationKey }) {
+	const links = useBrowserLinks(session, conversation);
 	const hold = useHeld(Browser, { session }, none);
 	const browser = hold.kind === "ready" ? hold.held : undefined;
 	const { overlap } = useAction(browser);
@@ -123,7 +126,7 @@ function Connected({ session, conversation }: { session: SessionId; conversation
 	return (
 		<>
 			{Attacher && <Attacher where={where} report={setUpload} />}
-			<BrowserPane part={`${session}:${conversation}`} run={run} send={send} />
+			<BrowserPane part={`${session}:${conversation}`} links={links} run={run} send={send} />
 		</>
 	);
 }

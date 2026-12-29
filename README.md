@@ -9,14 +9,14 @@ Open a real Chromium tab beside your Pi Roam conversation. Ask Pi to try a workf
 
 *The plugin is real; the page is a local example and the agent's answers are scripted.*
 
-This is a fork of [Roland Kakonyi's plugin](https://github.com/rolandkakonyi/pi-roam-browser). It adds touch, use by you and Pi at the same time, shared sessions and a faster stream. It keeps the plugin's name, so install one or the other.
+This fork of [Mario Zechner’s Browser](https://github.com/badlogic/pi-roam-browser), based on [Roland Kákonyi’s original](https://github.com/rolandkakonyi/pi-roam-browser), adds local annotation drafts and a choice of where to open chat links. All three use the same plugin ID; install only one.
 
 ## Install
 
 In **Plugins → Add plugin**, paste the following source, review it and install:
 
 ```text
-git:github.com/badlogic/pi-roam-browser@main
+git:github.com/carl-stone/pi-roam-browser@main
 ```
 
 Open a session, then choose **+ → Browser**. The browser runs on the session's machine:
@@ -38,6 +38,7 @@ Pi's browser tools open the pane without moving focus out of chat. You can also 
 - **Use it together.** You and Pi work on the same page at the same time: click, type and scroll whenever you like. To keep Pi out, for example while you type a password, click **Pause Pi**: its browser tools stop across the session until you click **Resume**, also when you close the pane.
 - **Copy and paste.** Your copy, cut and paste keys work between the page and your own clipboard, and a Mac's shortcuts, such as Cmd+A or Option+Backspace, do what they do on a Mac.
 - **Use it on a phone.** Tap to click, swipe to scroll, pinch to zoom. Hold, then drag to select text or move something. Zooming only magnifies your view.
+- **Open chat links.** Click an external HTTP(S) link to choose the Browser pane or an external browser. **Remember for this session** saves that choice on this device. To reset it, select the globe (**Ask where to open links**) in the Browser toolbar. Modified clicks still use your browser’s normal behavior.
 - **Give feedback.** Select **Annotate**, click an element or drag over a region, and save a comment. Edit or remove numbered comments before **Send to Pi**. Return to the same conversation on this device to continue a draft after switching panes or refreshing.
 - **Inspect the page.** Open **Developer tools** for console messages, errors, network summaries or element inspection. Refresh to see new entries. Network summaries include URLs, not response bodies.
 - **Transfer files.** Enter a Playwright selector and a project-relative path. Upload a regular file or save a download to a new file in an existing directory inside the working folder.

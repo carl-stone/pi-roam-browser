@@ -1,0 +1,21 @@
+.chooser {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: min(224px, calc(100vw - 32px));
+	padding: 9px;
+	font: var(--semantic-typography-ui-secondary);
+}
+.site {
+	margin: 0;
+	font: var(--semantic-typography-ui-tertiary);
+	overflow-wrap: anywhere;
+	color: var(--semantic-color-text-secondary);
+}
+.chooser label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	font: var(--semantic-typography-ui-tertiary);
+}

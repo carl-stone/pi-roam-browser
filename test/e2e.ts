@@ -44,6 +44,7 @@ async function session(server: TestServer, url: string) {
 				evaluate,
 				"Second attempt complete",
 				"Feedback received",
+				`[Open test page](${url}/linked)`,
 			],
 		},
 		context,
@@ -214,6 +215,22 @@ it("opens an agent-controlled browser beside chat, shares it, pauses Pi and stag
 		await page.getByRole("button", { name: "Fit pane" }).click();
 		await responsive.click();
 		await waitForFit(page);
+		// Open a genuine transcript link without replacing the page just reviewed.
+		await page.getByRole("textbox", { name: "Message", exact: true }).fill("Give me a link");
+		await page.getByRole("button", { name: "Send", exact: true }).click();
+		const link = transcript.getByRole("link", { name: "Open test page" });
+		await link.click();
+		await page.getByLabel("Remember for this session").check();
+		await page.getByText("Open in Browser pane", { exact: true }).click();
+		await page.locator(`input[aria-label="Address"][value="${url}/linked"]`).waitFor();
+		const closeTab = page.getByRole("button", { name: "Close Fixture" });
+		await closeTab.nth(1).waitFor();
+		await page.reload();
+		await link.click();
+		await closeTab.nth(2).waitFor();
+		await page.getByRole("button", { name: "Ask where to open links" }).click();
+		await link.click();
+		await page.getByText("Open externally", { exact: true }).waitFor();
 		await page.goto("about:blank");
 		assert.equal(server.errors.length, 0);
 		assert.equal(server.pageErrors.length, 0);

@@ -1,7 +1,7 @@
 {
 	"name": "pi-roam-browser",
 	"private": true,
-	"repository": "github:rolandkakonyi/pi-roam-browser",
+	"repository": "github:carl-stone/pi-roam-browser",
 	"version": "0.1.0",
 	"description": "A Chromium browser beside Pi Roam conversations, with shared control, annotations and developer tools.",
 	"keywords": [
