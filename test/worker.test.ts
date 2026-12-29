@@ -65,7 +65,7 @@ it("runs browser tools through code mode, shows the conversation's pane and retu
 					value: ROOT_CONVERSATION,
 				});
 			}, context);
-			assert.deepEqual([harness.errors, server.errors], [[], []]);
+			assert.deepEqual([harness.errors.length, server.errors.length], [0, 0]);
 		} finally {
 			await harness.close(context);
 		}
